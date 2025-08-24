@@ -15,6 +15,16 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        policy => policy
+            .AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+    );
+});
+
 builder.Services.AddScoped<IPromptResponseRepository, PromptResponseRepository>();
 builder.Services.AddScoped<IPromptItemRepository, PromptItemRepository>();
 builder.Services.AddScoped<IPromptRepository, PromptRepository>();
@@ -35,6 +45,8 @@ if (app.Environment.IsDevelopment())
         options.RoutePrefix = string.Empty;
     });
 }
+
+app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
 
