@@ -1,5 +1,9 @@
-using Domain.Interfaces;
+using Application;
+using Domain.Interfaces.Application;
+using Domain.Interfaces.Infrastructure;
+using Domain.Interfaces.Infrastructure.Repositories;
 using Infrastructure;
+using Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +15,22 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        policy => policy
+            .AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+    );
+});
+
+builder.Services.AddScoped<IPromptResponseRepository, PromptResponseRepository>();
+builder.Services.AddScoped<IPromptItemRepository, PromptItemRepository>();
+builder.Services.AddScoped<IPromptRepository, PromptRepository>();
 builder.Services.AddScoped<IGeminiWebService, GeminiWebService>();
+builder.Services.AddScoped<IPromptBuilder, PromptBuilder>();
+builder.Services.AddScoped<IRequestHandler, RequestHandler>();
 
 var app = builder.Build();
 
@@ -26,6 +45,8 @@ if (app.Environment.IsDevelopment())
         options.RoutePrefix = string.Empty;
     });
 }
+
+app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
 

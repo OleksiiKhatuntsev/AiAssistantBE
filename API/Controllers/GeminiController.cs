@@ -1,16 +1,21 @@
 ﻿namespace Api.Controllers;
 
-using Domain.Interfaces;
-using Infrastructure;
+using Domain.Interfaces.Application;
+using Domain.Interfaces.Infrastructure;
+using Domain.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("/api/[controller]")]
-public class GeminiController(IGeminiWebService geminiWebService)
+[Route("/api/[controller]/[action]")]
+public class GeminiController(
+    IRequestHandler requestHandler)
+: Controller
 {
-    [HttpGet]
-    public async Task<string> Index()
+    [HttpPost]
+    public async Task<IActionResult> Index(
+        [FromBody] PromptPostViewModel prompt)
     {
-        return (await geminiWebService.MakeRequest()).ToString();
+        var response = await requestHandler.HandleRequestAsync(prompt);
+        return this.Ok(response);
     }
 }

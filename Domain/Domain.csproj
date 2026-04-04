@@ -10,4 +10,8 @@
       <PackageReference Include="AutoGen.Core" Version="0.2.3" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Enums\" />
+    </ItemGroup>
+
 </Project>
